@@ -51,12 +51,21 @@ export default function Event({ eventData }) {
         setLastNotification(eventData.currentDate.getTime());
     }
 
+    const { isActive, minutesRemaining } = eventData.offsetData;
+
+    const getTimeDisplay = () => {
+        if (isActive) {
+            return `Active Now (${minutesRemaining}m left)`;
+        }
+        return `${hoursOffset}h ${minutesOffset}m`;
+    };
+
     return (
         <tr className="event">
             <td className="notification"><FontAwesomeIcon className="bell" data-active={isSubscribed} icon={faBell} onClick={toggleNotificationSubscription} /></td>
             <td>{eventData.name}</td>
             <td><Time hour={hour} minute={minute}></Time></td>
-            <td>{`${hoursOffset}h ${minutesOffset}m`}</td>
+            <td className={isActive ? 'active-now' : ''}>{getTimeDisplay()}</td>
         </tr>
     );
 }

@@ -28,12 +28,21 @@ export function getEventOffset(eventData, currentDate) {
     const nextEventDate = add(currentDate, { minutes: minutesToNextEvent });
     const { hour, minute } = getLocalTime(nextEventDate);
     
+    // Calculate if event is currently active
+    const duration = eventData.duration || 0;
+    const isActive = duration > 0 && minutesToNextEvent > (eventData.period - duration);
+    const minutesRemaining = isActive 
+        ? minutesToNextEvent - (eventData.period - duration)
+        : 0;
+    
     return {
         date: nextEventDate,
         minutesToNextEvent,
         hoursOffset,
         minutesOffset,
         hour,
-        minute
+        minute,
+        isActive,
+        minutesRemaining
     };
 }

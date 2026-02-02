@@ -1,4 +1,5 @@
 import Event from "./Event";
+import TravelingSpirit from "./TravelingSpirit";
 
 import "./Events.css";
 
@@ -85,6 +86,8 @@ export default function render({ currentDate }) {
                                     : getEventElement(eventData))
 
                     }
+                    <tr className="heading"><td colSpan="4">Special Events</td></tr>
+                    <TravelingSpirit currentDate={currentDate} />
                     <tr className="heading"><td colSpan="4">Shard Events: Randomized</td></tr>
                 </tbody>
             </table>

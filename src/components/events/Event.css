@@ -7,6 +7,11 @@ td .bell[data-active="true"] {
   color: var(--color-bell-active);
 }
 
+td.active-now {
+  color: #4caf50;
+  font-weight: bold;
+}
+
 @media only screen and (max-width:600px) {
 
   td.notification,

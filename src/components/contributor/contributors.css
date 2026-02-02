@@ -17,10 +17,15 @@ h3 {
     width: 40%;
     margin: 0 auto;
     padding-bottom: .9em;
-    text-align: left;
+    text-align: center;
 }
 
 #contributors ul li {
     list-style: none;
-    margin-left: 8em;
+}
+
+@media screen and (max-width: 600px) {
+    #contributors ul {
+        width: 80%;
+    }
 }
