@@ -33,6 +33,7 @@ const eventDefinitions = {
         key: eventNames.GEYSER,
         type: eventTypes.WAX,
         period: 120,
+        duration: 10,
         hour: (hour) => hour % 2,
         minute: (minute) => 5 - minute,
         notification: {
@@ -45,6 +46,7 @@ const eventDefinitions = {
         key: eventNames.GRANDMA,
         type: eventTypes.WAX,
         period: 120,
+        duration: 10,
         hour: (hour) => hour % 2,
         minute: (minute) => 35 - minute,
         notification: {
@@ -57,6 +59,7 @@ const eventDefinitions = {
         key: eventNames.TURTLE,
         type: eventTypes.WAX,
         period: 120,
+        duration: 10,
         hour: (hour) => hour % 2,
         minute: (minute) => 50 - minute,
         notification: {
@@ -79,6 +82,7 @@ const eventDefinitions = {
         key: eventNames.SUNSET,
         type: eventTypes.ENVIRONMENT,
         period: 120,
+        duration: 10,
         hour: (hour) => hour % 2,
         minute: (minute) => 50 - minute
     },
@@ -87,6 +91,7 @@ const eventDefinitions = {
         key: eventNames.FAIRY_RING,
         type: eventTypes.ENVIRONMENT,
         period: 60,
+        duration: 10,
         hour: (_) => 0,
         minute: (minute) => 50 - minute
     },
@@ -95,6 +100,7 @@ const eventDefinitions = {
         key: eventNames.FOREST_RAINBOW,
         type: eventTypes.ENVIRONMENT,
         period: 12 * 60,
+        duration: 30,
         hour: (hour) => Math.abs(5 - hour) % 12,
         minute: (minute) => 0 - minute
     },
@@ -103,6 +109,7 @@ const eventDefinitions = {
         key: eventNames.DAILY_RESET,
         type: eventTypes.RESET,
         period: 24 * 60,
+        duration: 0,
         hour: (hour) => 24 - hour,
         minute: (minute) => 0 - minute
     },
@@ -111,14 +118,16 @@ const eventDefinitions = {
         key: eventNames.CONCERT_GRABSEATS,
         type: eventTypes.CONCERT,
         period: 4 * 60,
+        duration: 10,
         hour: (hour) => hour % 4,
         minute: (minute) => 0 - minute,
     },
     [eventNames.CONCERT_STARTS]: {
-        name: 'Concert Starts',
+        name: 'Concert',
         key: eventNames.CONCERT_STARTS,
         type: eventTypes.CONCERT,
         period: 4 * 60,
+        duration: 45,
         hour: (hour) => hour % 4,
         minute: (minute) => 10 - minute,
     },
